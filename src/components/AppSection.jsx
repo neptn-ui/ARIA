@@ -4,7 +4,7 @@ import InputPanel from './InputPanel';
 import ThinkingState from './ThinkingState';
 import ResultsGrid from './ResultsGrid';
 
-export default function AppSection({ appState, setAppState, setTasks, setSchedule, setMicroAction, setReasoning, setWarningMessage, data }) {
+export default function AppSection({ appState, setAppState, setTasks, setSchedule, setMicroAction, setReasoning, setWarningMessage, setErrorMessage, data }) {
   
   return (
     <motion.section 
@@ -33,6 +33,7 @@ export default function AppSection({ appState, setAppState, setTasks, setSchedul
           setMicroAction={setMicroAction}
           setReasoning={setReasoning}
           setWarningMessage={setWarningMessage}
+          setErrorMessage={setErrorMessage}
         />
 
         {appState === 'thinking' && <ThinkingState />}
