@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: none;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #080808;
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: #080808;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #0f0f0f; }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 2px; }
+
+/* Thinking Spinner */
+@keyframes spin-arc {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.thinking-spinner {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid rgba(99,102,241,0.15);
+  border-top-color: #6366f1;
+  animation: spin-arc 1s linear infinite;
+}
+
+/* Accent line helpers */
+.glow-border-top { position: relative; }
+.glow-border-top::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  border-radius: 20px 20px 0 0;
+  z-index: 10;
+  pointer-events: none;
+}
+.accent-line-indigo::before {
+  background: linear-gradient(90deg, transparent, rgba(99,102,241,0.5), transparent);
+}
+.accent-line-amber::before {
+  background: linear-gradient(90deg, transparent, rgba(245,158,11,0.5), transparent);
+}
+.accent-line-emerald::before {
+  background: linear-gradient(90deg, transparent, rgba(16,185,129,0.5), transparent);
+}
+
+/* Focus sweep animation */
+@keyframes sweepLine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Loading bar fill */
+@keyframes loadFill {
+  0% { width: 0; }
+  100% { width: 100%; }
+}
+
+/* Mobile: disable custom cursor */
+@media (max-width: 768px) {
+  * { cursor: auto !important; }
+}
